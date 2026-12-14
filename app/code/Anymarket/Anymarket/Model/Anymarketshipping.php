@@ -11,6 +11,7 @@ class Anymarketshipping extends \Magento\Shipping\Model\Carrier\AbstractCarrier 
     protected $_isFixed = true;
     protected $_rateResultFactory;
     protected $_rateMethodFactory;
+    protected $connectorAuthorizer;
 
     /**
      * Constructor
@@ -20,6 +21,7 @@ class Anymarketshipping extends \Magento\Shipping\Model\Carrier\AbstractCarrier 
      * @param \Psr\Log\LoggerInterface $logger
      * @param \Magento\Shipping\Model\Rate\ResultFactory $rateResultFactory
      * @param \Magento\Quote\Model\Quote\Address\RateResult\MethodFactory $rateMethodFactory
+     * @param \Anymarket\Anymarket\Model\ConnectorAuthorizer $connectorAuthorizer
      * @param array $data
      */
     public function __construct(
@@ -28,10 +30,12 @@ class Anymarketshipping extends \Magento\Shipping\Model\Carrier\AbstractCarrier 
         \Psr\Log\LoggerInterface $logger,
         \Magento\Shipping\Model\Rate\ResultFactory $rateResultFactory,
         \Magento\Quote\Model\Quote\Address\RateResult\MethodFactory $rateMethodFactory,
+        \Anymarket\Anymarket\Model\ConnectorAuthorizer $connectorAuthorizer,
         array $data = []
     ) {
         $this->_rateResultFactory = $rateResultFactory;
         $this->_rateMethodFactory = $rateMethodFactory;
+        $this->connectorAuthorizer = $connectorAuthorizer;
         parent::__construct($scopeConfig, $rateErrorFactory, $logger, $data);
     }
 
@@ -50,6 +54,10 @@ class Anymarketshipping extends \Magento\Shipping\Model\Carrier\AbstractCarrier 
         $shippingCarrier = $this->getSpecificCustomAttr($customAttrs, 'anymarketCarrier');
         if ($shippingPrice == null || $shippingCarrier == null) {
             return $this;
+        }
+
+        if (!$this->connectorAuthorizer->isTrustedConnectorRequest()) {
+            return false;
         }
 
         $result = $this->_rateResultFactory->create();

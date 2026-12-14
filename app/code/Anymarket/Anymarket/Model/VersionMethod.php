@@ -8,7 +8,7 @@ class VersionMethod
 
     public function __construct(
     ) {
-        $this->version = "3.5.1";
+        $this->version = "3.5.2";
     }
 
     public function getVersion(){

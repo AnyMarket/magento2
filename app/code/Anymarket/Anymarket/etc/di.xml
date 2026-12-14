@@ -38,4 +38,9 @@
     <type name="Magento\Sales\Api\OrderItemRepositoryInterface">
         <plugin name="orderItemSourceAny" type="Anymarket\Anymarket\Plugin\Api\OrderItemRepository" />
     </type>
+
+    <type name="Anymarket\Anymarket\Model\Anymarketpayment">
+        <plugin name="anymarket_payment_connector_guard"
+                type="Anymarket\Anymarket\Plugin\AnymarketPaymentConnectorGuard"/>
+    </type>
 </config>

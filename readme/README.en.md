@@ -1,74 +1,88 @@
 ANYMARKET and Magento 2.x.x - Integration Module
 ===========================================
 ---
-Current module version: **3.5.1**
+Current module version: **3.5.2**
+---
+
+**Release notes 3.5.2**
+
+*Changed*
+- Authorization hardening on the module routes (`/V1/anymarket/*`), which now require the `Anymarket_Anymarket::api` permission.
+- The connector's shipping and payment methods are used only by the integration. The "Anymarket Shipping" and "Anymarket Payment" settings are no longer shown in the admin; values already saved are kept.
+
+*Breaking*
+- Integrations that use an admin username and password, instead of an Integration token, no longer receive the connector's shipping and payment. Migrate to an Integration token before updating.
+- Integrations with a fixed list of permissions must tick `Anymarket_Anymarket::api` before updating. Integrations with "Resource Access = All" need no action.
+
 ---
 
 **Magento 2 - versions**
 ========================
-| Version |             Status              | Situation                                                                                                                                                                         |
+| Version |             Status              | Details                                                                                                                                                                           |
 |:-------:|:-------------------------------:|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-|  2.3.5  |            Approved             | Approved, backoffice flows and sales channel released 100% for integration;                                                                                                       |
-|  2.4.3  | Approved <br/>(1 problem found) | Approved, backoffice flow released for integration, sales channel flow released with the following caveat:<br/> - Price scope configuration that needs to be done by Store View;  |
-|  2.4.5  | Approved <br/>(1 problem found) | Approved, backoffice flow released for integration, sales channel flow released with the following caveats:<br/> - Price scope configuration that needs to be done by Store View; |
+|  2.3.5  |            Validated            | Validated, backoffice and sales channel flows fully released for integration;                                                                                                     |
+|  2.4.3  | Validated <br/>(1 issue found)  | Validated, backoffice flow released for integration, sales channel flow released with the following caveat:<br/> - Price scope configuration that must be done per Store View;   |
+|  2.4.5  | Validated <br/>(1 issue found)  | Validated, backoffice flow released for integration, sales channel flow released with the following caveat:<br/> - Price scope configuration that must be done per Store View;   |
+|  2.4.6  | Validated <br/>(1 issue found)  | Validated, backoffice flow released for integration, sales channel flow released with the following caveat:<br/> - Price scope configuration that must be done per Store View;   |
 
-> **WARNING**
-> - Our support team (**suporte@anymarket.com.br**) must be contacted before performing any Magento version update, that way we'll be able to follow up your 
-update and to guarantee the proper integration operation; 
+> **IMPORTANT**
+> - Our support team (**suporte@anymarket.com.br**) must be contacted before any Magento version update, so that we can follow the update and guarantee that
+  the integration keeps working properly;
 >
-> Your integration might **not work properly** in case these instructions are not followed.
-> **No previous version data will be lost.**
+> If these instructions are not followed, your integration **might not work properly**.
+> **No data from the previous version will be lost.**
 
 Description
 ---------
-Hi! With ANYMARKET integration module properly installed and set up, the following automatic integrations will be possible:
+Hi! With the [ANYMARKET] integration module installed and configured, the following automatic integrations will be possible:
 - Products
 - Orders
-- Stock (multiple stocks service)
+- Stock (supports multiple stocks)
 
 Installation
 ----------
-**Stay tuned on the tips that will help you succeed in your installation**
+**Pay attention to the tips that will help you install the module successfully**
 
-- Perform a full Magento Backup;
-- Guarantee that there aren't other [ANYMARKET] modules installed on your system;
-- Download the repository zip file or create a project fork;
-- Perform the installation on your server, using composer;
-- Other settings are available on our [training] material;
+- Perform a full Magento backup;
+- Make sure there are no other [ANYMARKET] modules installed on your system;
+- Download the repository as a zip file or fork the project;
+- Install the module on your server using composer;
+- Other settings are available in our [training] material;
 
 Minimum requirements
 ------------------
 - [Magento] 2.x.x (as described in the versions in the table above)
-- The server must have a processing capacity in a way that it won't be affected by the website and other integrations. Our integration works with the 
-following settings:
-  - Amount of request per second (default): 15 requests per second;
-  - The Default timeout is 20.000 ms, the operation is cancelled beyond that, which might result on updates errors between the platforms;
+- The server must have enough processing capacity so that it is not affected by the website and other integrations. Our integration works with the
+  following settings:
+  - Number of requests per second (default): 15 requests per second;
+  - Default timeout of 20,000 ms; after that the operation is cancelled, which might cause update failures between the platforms;
 
 Developers
 ----
-- If you need information about the [ANYMARKET] API, you can go to http://developers.anymarket.com.br/;
-- This module was developed following the specified [Magento 2] documentation, therefore, we do not perform API customizations that are not available on 
-  Magento's documentation; 
+- If you need information about the [ANYMARKET] API, go to http://developers.anymarket.com.br/;
+- This module was developed according to the [Magento 2] documentation; therefore, we do not make API customizations that are not available in the
+  Magento documentation;
 
 License
 -------
-This Source Code Form is subject to the terms of the **Mozilla Public License, v. 2.0**. 
-If a copy of the MPL was not distributed with this file, you can obtain one at https://mozilla.org/MPL/2.0/.
+This source code is licensed under the terms of the **Mozilla Public License, v. 2.0**.
+If a copy of the MPL was not distributed with the files, you can obtain one at https://mozilla.org/MPL/2.0/.
 
 More info or partnerships
 --------
-If you have any doubts, we are happy to help you with them on: http://www.anymarket.com.br/ or on our [Blog].
+If you have any questions, we are happy to help you at http://www.anymarket.com.br/ or on our [blog].
 
 Contributions
 -------------
-If you found or fixed a BUG, or have any features in mind that you want to share with our team,[ANYMARKET] we'll be grateful, and we suggest the following steps:
+If you have found or fixed a bug, or have a feature in mind that you would like to share with the [ANYMARKET] team, we would be very grateful, and we suggest the following steps:
+
 * Create a fork.
-* Add your feature or BUG fix.
-* Perform a pull request on [GitHub].
+* Add your feature or bug fix.
+* Submit a pull request on [GitHub].
 
 Magento Service 1.x.x
 -------------
-If your Magento version is 1.x.x you should perform the module installation available on [ANYMARKET Magento1].
+If your Magento version is 1.x.x, install the module available at [ANYMARKET Magento1].
 
 [Magento]: https://www.magentocommerce.com/
 [Magento 2]: https://devdocs.magento.com/

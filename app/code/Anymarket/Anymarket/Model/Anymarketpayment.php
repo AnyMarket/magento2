@@ -23,7 +23,7 @@ class Anymarketpayment extends \Magento\Payment\Model\Method\AbstractMethod
 
     private function isAnymarketQuote($addData) {
         foreach ($addData as $attr) {
-            if($attr == 'anymarketMethod'){
+            if($attr === 'anymarketMethod'){
                 return true;
             }
         }

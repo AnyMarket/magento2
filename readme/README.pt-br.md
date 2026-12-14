@@ -1,7 +1,19 @@
 Módulo de integração ANYMARKET e Magento 2.x.x
 ===========================================
 ---
-Versão atual do módulo: **3.5.1**
+Versão atual do módulo: **3.5.2**
+---
+
+**Notas da versão 3.5.2**
+
+*Alterado*
+- Reforço de autorização nas rotas do módulo (`/V1/anymarket/*`), que passam a exigir a permissão `Anymarket_Anymarket::api`.
+- Os métodos de frete e pagamento do conector passam a ser usados somente pela integração. As configurações "Anymarket Shipping" e "Anymarket Payment" deixam de aparecer no admin; os valores já salvos são mantidos.
+
+*Quebra de compatibilidade*
+- Integrações que usam usuário e senha de admin, em vez de token de Integration, deixam de receber frete e pagamento do conector. Migre para token de Integration antes de atualizar.
+- Integrações com lista fixa de permissões precisam marcar `Anymarket_Anymarket::api` antes de atualizar. Integrações com "Resource Access = All" não precisam de ação.
+
 ---
 
 **Versões Magento 2**

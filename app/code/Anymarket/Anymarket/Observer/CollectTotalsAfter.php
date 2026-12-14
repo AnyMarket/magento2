@@ -12,13 +12,21 @@ class CollectTotalsAfter implements ObserverInterface
     protected $_objectManager;
 
     /**
+     * @var \Anymarket\Anymarket\Model\ConnectorAuthorizer
+     */
+    protected $connectorAuthorizer;
+
+    /**
      * @param \Magento\Framework\ObjectManagerInterface $objectManager
+     * @param \Anymarket\Anymarket\Model\ConnectorAuthorizer $connectorAuthorizer
      */
     public function __construct(
-        \Magento\Framework\ObjectManagerInterface $objectManager
+        \Magento\Framework\ObjectManagerInterface $objectManager,
+        \Anymarket\Anymarket\Model\ConnectorAuthorizer $connectorAuthorizer
     )
     {
         $this->_objectManager = $objectManager;
+        $this->connectorAuthorizer = $connectorAuthorizer;
     }
 
     /**
@@ -35,6 +43,10 @@ class CollectTotalsAfter implements ObserverInterface
         $shipPrefix = $quote->getShippingAddress()->getPrefix();
         $pos = strpos((string) $shipPrefix, 'ANYMARKET');
         if ($pos === false) {
+            return $this;
+        }
+
+        if (!$this->connectorAuthorizer->isTrustedConnectorRequest()) {
             return $this;
         }
 

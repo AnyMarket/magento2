@@ -3,91 +3,91 @@
 	<route method="GET" url="/V1/anymarket/products/getConfig/:idProduct">
 		<service class="Anymarket\Anymarket\Api\ProductManagementInterface" method="getConfigurableBySimple"/>
 		<resources>
-			<resource ref="self"/>
+			<resource ref="Anymarket_Anymarket::api"/>
 		</resources>
 	</route>
 	<route method="GET" url="/V1/anymarket/version">
 		<service class="Anymarket\Anymarket\Api\VersionInterface" method="getVersion"/>
 		<resources>
-			<resource ref="self"/>
+			<resource ref="Anymarket_Anymarket::api"/>
 		</resources>
 	</route>
 	<route method="GET" url="/V1/anymarket/shipping/methods">
 		<service class="Anymarket\Anymarket\Api\ShippingMethodInterface" method="getShippingMethods"/>
 		<resources>
-			<resource ref="self"/>
+			<resource ref="Anymarket_Anymarket::api"/>
 		</resources>
 	</route>
 	<route method="GET" url="/V1/anymarket/payment/methods">
 		<service class="Anymarket\Anymarket\Api\PaymentMethodInterface" method="getPaymentMethods"/>
 		<resources>
-			<resource ref="self"/>
+			<resource ref="Anymarket_Anymarket::api"/>
 		</resources>
 	</route>
 	<route method="PUT" url="/V1/anymarket/carts/:idCart">
 		<service class="Anymarket\Anymarket\Api\QuoteManagementInterface" method="putItemsPrice"/>
 		<resources>
-			<resource ref="self"/>
+			<resource ref="Anymarket_Anymarket::api"/>
 		</resources>
 	</route>
 	<route method="PUT" url="/V1/anymarket/carts/:idCart/shipping-total/:shipAmount">
 		<service class="Anymarket\Anymarket\Api\QuoteManagementInterface" method="putShippingAmount"/>
 		<resources>
-			<resource ref="self"/>
+			<resource ref="Anymarket_Anymarket::api"/>
 		</resources>
 	</route>
 	<route method="PUT" url="/V1/anymarket/carts/:idCart/interest-value/:interestValue">
 		<service class="Anymarket\Anymarket\Api\QuoteManagementInterface" method="putInterestValue"/>
 		<resources>
-			<resource ref="self"/>
+			<resource ref="Anymarket_Anymarket::api"/>
 		</resources>
 	</route>
 	<route method="PUT" url="/V1/anymarket/configuration">
 		<service class="Anymarket\Anymarket\Api\ConfigurationManagementInterface" method="putConfiguration"/>
 		<resources>
-			<resource ref="self"/>
+			<resource ref="Anymarket_Anymarket::api"/>
 		</resources>
 	</route>
 	<route method="GET" url="/V1/anymarket/configuration">
 		<service class="Anymarket\Anymarket\Api\ConfigurationManagementInterface" method="getConfiguration"/>
 		<resources>
-			<resource ref="self"/>
+			<resource ref="Anymarket_Anymarket::api"/>
 		</resources>
 	</route>
 	<route method="POST" url="/V1/anymarket/orders/control">
 		<service class="Anymarket\Anymarket\Api\OrderControlManagementInterface" method="postOrderControl"/>
 		<resources>
-			<resource ref="self"/>
+			<resource ref="Anymarket_Anymarket::api"/>
 		</resources>
 	</route>
 	<route method="GET" url="/V1/anymarket/orders/control/:idAnymarket">
 		<service class="Anymarket\Anymarket\Api\OrderControlManagementInterface" method="getOrderByIdAnymarket"/>
 		<resources>
-			<resource ref="self"/>
+			<resource ref="Anymarket_Anymarket::api"/>
 		</resources>
 	</route>
 	<route method="GET" url="/V1/anymarket/regions/:countryCode">
 		<service class="Anymarket\Anymarket\Api\RegionInterface" method="getRegions"/>
 		<resources>
-			<resource ref="self"/>
+			<resource ref="Anymarket_Anymarket::api"/>
 		</resources>
 	</route>
 	<route method="GET" url="/V1/anymarket/feed/:typeFeed">
 		<service class="Anymarket\Anymarket\Api\FeedManagementInterface" method="getFeedByType"/>
 		<resources>
-			<resource ref="self"/>
+			<resource ref="Anymarket_Anymarket::api"/>
 		</resources>
 	</route>
 	<route url="/V1/anymarket/order" method="PUT">
         <service class="Anymarket\Anymarket\Api\OrderRepositoryInterface" method="save"/>
         <resources>
-            <resource ref="Magento_Sales::create"/>
+            <resource ref="Anymarket_Anymarket::api"/>
         </resources>
     </route>
 	<route url="/V1/anymarket/order" method="POST">
         <service class="Anymarket\Anymarket\Api\OrderRepositoryInterface" method="save"/>
         <resources>
-            <resource ref="Magento_Sales::create"/>
+            <resource ref="Anymarket_Anymarket::api"/>
         </resources>
     </route>
 </routes>

@@ -5,7 +5,7 @@ namespace Anymarket\Anymarket\Model;
 class ConfigurationManagement
 {
 
-    const VERSION = "3.5.1";
+    const VERSION = "3.5.2";
 
     protected $msi = true;
 
